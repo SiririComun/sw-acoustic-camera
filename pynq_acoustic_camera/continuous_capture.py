@@ -118,6 +118,7 @@ class ContinuousPcmCapture:
         self._positive_timeout(recovery_timeout)
         self.clock = clock
         self._control, self._dma = control_mmio, dma_mmio
+        self._packet_observer = None
         self._allocator = allocator
         self._recovery_timeout = recovery_timeout
         self._provenance = dict(provenance or {})
@@ -522,6 +523,14 @@ class ContinuousPcmCapture:
         self._dma.write(self.DMA_TAILDESC_MSB, 0)
         self._dma.write(self.DMA_TAILDESC, address)
 
+    def set_packet_observer(self, observer):
+        """Observe every ordered packet, including those drained by stop()."""
+        if observer is not None and not callable(observer):
+            raise TypeError('packet observer must be callable or None')
+        if self._state not in ('idle', 'stopped'):
+            raise RuntimeError('Set the packet observer before starting capture')
+        self._packet_observer = observer
+
     def _consume_next(self, *, return_samples, requeue):
         import numpy as np
 
@@ -538,7 +547,8 @@ class ContinuousPcmCapture:
             raise RuntimeError('PCM signed-24 sign extension is invalid')
         if self._source == 'pattern':
             self._check_pattern(buffer, first_frame)
-        samples = np.array(buffer, dtype=np.int32, copy=True, subok=False) if return_samples else None
+        samples = (np.array(buffer, dtype=np.int32, copy=True, subok=False)
+                   if return_samples or self._packet_observer is not None else None)
         if samples is not None and (samples.shape != (self._frames_per_descriptor, 4)
                                     or samples.dtype != np.dtype(np.int32)):
             raise RuntimeError('PCM slot does not contain the configured four-channel format')
@@ -574,7 +584,10 @@ class ContinuousPcmCapture:
             'source': self._source,
             'build_id': self.clock.identity.build_id,
         }
-        return ContinuousPcmPacket(samples, metadata)
+        packet = ContinuousPcmPacket(samples, metadata)
+        if self._packet_observer is not None:
+            self._packet_observer(packet)
+        return packet
 
     def read_packet(self, timeout=None):
         """Wait for the next ordered descriptor and return a detached PCM array."""
