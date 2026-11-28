@@ -1,9 +1,6 @@
 """Acoustic camera distribution. Importing this package does not program hardware."""
 from importlib import import_module
 
-from .loader import HardwareLoader, HardwareConfigError, HardwareIntegrityError, HardwareDownloadError
-from .notebooks import install_notebooks
-
 __version__ = '0.1.0rc3'
 
 # Scientific routines and the explicitly opted-in XADC driver are retained from
@@ -35,6 +32,10 @@ _LAZY.update({'HardwareTrigger': '.hw_trigger', 'MicrophoneArrayOverlay': '.arra
 _LAZY.update({'BuzzerPulse': '.buzzer_pulse',
               'PulsedTdoAAoAEstimator': '.pulsed_tdoa',
               'PulseToAConfig': '.pulsed_tdoa'})
+_LAZY.update({name: '.loader' for name in (
+    'HardwareLoader', 'HardwareConfigError', 'HardwareIntegrityError',
+    'HardwareDownloadError')})
+_LAZY['install_notebooks'] = '.notebooks'
 
 
 def __getattr__(name):
@@ -45,5 +46,6 @@ def __getattr__(name):
     return value
 
 
-__all__ = ['HardwareLoader', 'HardwareConfigError', 'HardwareIntegrityError',
-           'HardwareDownloadError', 'install_notebooks'] + list(_LAZY)
+_DISTRIBUTION_API = ('HardwareLoader', 'HardwareConfigError', 'HardwareIntegrityError',
+                     'HardwareDownloadError', 'install_notebooks')
+__all__ = list(_DISTRIBUTION_API) + [name for name in _LAZY if name not in _DISTRIBUTION_API]
