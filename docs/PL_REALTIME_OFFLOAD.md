@@ -1,6 +1,15 @@
 # Preparación de descarga de trabajo al PL
 
-Actualizado: 2026-11-23. Estado: **BIT/HWH generado; pendiente de carga y prueba en placa**.
+Snapshot actualizado: 2026-11-23. **Este documento describe el primer marcador
+PL cuadrado de R5 y su estado en esa fecha; no es la descripción del RTL actual.**
+
+El BIT/HWH R5 se descargó y PYNQ reconoció el overlay durante dos arranques en
+placa el 24 de noviembre. El runner terminó antes de iniciar cámara, HDMI o la
+salida del marcador, por lo que no hubo validación visual. El registro del
+intento está en [la evidencia de placa](../../../acoustic-camera/evidence/final-part-02/pl-marker-board-live-20261124T141632Z/results.md).
+El tracker AOA3 y los marcadores radiales separados para PDoA/TDoA se describen
+en [PL PDoA/TDoA runtime](PL_PDOA_TDOA_RUNTIME.md); su validación visual en
+placa y la calibración física siguen pendientes.
 
 ## Primer corte implementado en fuente
 
@@ -39,7 +48,7 @@ la coordenada solicitada.
 ## BIT/HWH para la prueba en placa
 
 Vivado 2024.2.2 generó el candidato en
-[`builds/phase11-combined-pl-marker-20261123-r5`](../../builds/phase11-combined-pl-marker-20261123-r5/).
+[`builds/phase11-combined-pl-marker-20261123-r5`](../../../acoustic-camera/builds/phase11-combined-pl-marker-20261123-r5/).
 La pareja `base.bit`/`base.hwh` está en esa carpeta y tiene un manifiesto con
 hashes. La síntesis del marcador pasó sin errores; DRC reportó cero errores y
 `make check_timing` pasó con WNS de `+0.385 ns` y cero endpoints de setup
@@ -88,8 +97,9 @@ sin las posiciones conocidas y la validación independiente acordadas.
 ## Estado de verificación
 
 - La síntesis, implementación, enrutado y generación BIT/HWH se completaron.
-- No se cargó el candidato en la placa; color, ritmo de cuadros y convivencia
-  PCM/video todavía requieren la prueba física acordada.
+- El overlay R5 se descargó y PYNQ lo reconoció en dos arranques; el runner
+  terminó antes de iniciar cámara y HDMI. El color, la posición, el ritmo de
+  cuadros y la convivencia PCM/video no se validaron en placa.
 - No se midió mejora de latencia; mover la composición al PL reduce el trabajo
   de dibujo por cuadro en PS, pero AoA continúa en PS.
 - La geometría, el mapa acústico y la precisión espacial siguen provisionales.

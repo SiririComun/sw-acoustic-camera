@@ -29,6 +29,6 @@ approved scope. Simultaneous PCM and video operation was not tested. The Phase
 3 RAW lock, Phase 4 finite PCM candidate and `integration-lock.json` were not
 changed.
 
-See the shared-workspace [Phase 7 closeout evidence](../../evidence/phase-07-closeout/README.md)
-and [phase handoff](../../context/PHASE7_CLOSURE.md) for the PDF, exact hashes,
+See the shared-workspace [Phase 7 closeout evidence](../../../acoustic-camera/evidence/phase-07-closeout/README.md)
+and [phase handoff](../../../acoustic-camera/context/PHASE7_CLOSURE.md) for the PDF, exact hashes,
 and hardware result.

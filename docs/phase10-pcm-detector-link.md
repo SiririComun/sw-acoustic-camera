@@ -52,7 +52,7 @@ iniciales aún no tenían evento activo. Las medianas AoA fueron +25,008° y
 CPU del pipeline por paquete fue 41,51 ms mediana, 45,16 ms p95 y 126,64 ms
 máximo; tiempo de pared p95, 45,02 ms. Un paquete de 120 superó en CPU el
 período nominal de 85,33 ms. Resultado completo:
-[`pc-synthetic-benchmark.json`](../../evidence/phase-10-step-03/pc-synthetic-benchmark.json).
+[`pc-synthetic-benchmark.json`](../../../acoustic-camera/evidence/phase-10-step-03/pc-synthetic-benchmark.json).
 
 Estas cifras corresponden al PC y al procesamiento sintético. No incluyen
 lectura DMA, entorno PYNQ, I/O ni medición de cola en placa. Tampoco convierten

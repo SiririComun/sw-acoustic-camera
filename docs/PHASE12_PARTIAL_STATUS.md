@@ -14,7 +14,7 @@ punto rojo tras los pulsos, además de oír el tono. El punto quedó fuera de la
 posición correcta; AoA, geometría y mapa siguen provisionales. Esto completa la
 Parte 1, pero no valida la integración de dos fuentes requerida para el alcance
 dual de 12.4 ni acepta 12.5. Véase la
-[evidencia completa](../../evidence/final-part-01/README.md).
+[evidencia completa](../../../acoustic-camera/evidence/final-part-01/README.md).
 
 ## Estado por subpaso
 
@@ -45,9 +45,9 @@ no se mantuvo durante la ejecución conjunta. El wrapper restauró Base tras los
 fallos.
 
 Los registros y capturas están en
-[`evidence/phase-12-step-04`](../../evidence/phase-12-step-04/README.md),
-incluidos el [ensayo audio-only](../../evidence/phase-12-step-04/audio-only-20261122T225348Z/)
-y las [pruebas conjuntas](../../evidence/phase-12-step-04/board-live-20261122T221804Z-pulsed-after-reboot/).
+[`evidence/phase-12-step-04`](../../../acoustic-camera/evidence/phase-12-step-04/README.md),
+incluidos el [ensayo audio-only](../../../acoustic-camera/evidence/phase-12-step-04/audio-only-20261122T225348Z/)
+y las [pruebas conjuntas](../../../acoustic-camera/evidence/phase-12-step-04/board-live-20261122T221804Z-pulsed-after-reboot/).
 
 ## Verificación de software
 
@@ -67,7 +67,7 @@ relación de amplitud 1:1–12:1. Los controles sintéticos de ruido y un solo t
 no generaron pistas dobles. El resultado es exploratorio, no mide falsos
 positivos acústicos ni establece umbrales de aceptación. Detalle reproducible:
 [`caracterización PC`](phase12-pc-characterization.md) y
-[`evidencia JSON`](../../evidence/phase-12-step-05/result.json).
+[`evidencia JSON`](../../../acoustic-camera/evidence/phase-12-step-05/result.json).
 
 Los dos scripts exploratorios de fase 10 sin seguimiento en SW se conservan
 sin cambios.

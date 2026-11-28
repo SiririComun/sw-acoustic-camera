@@ -5,7 +5,7 @@ de cierre y no representa aceptación física. El script
 [`phase12_pc_characterization.py`](../tools/phase12_pc_characterization.py)
 genera PCM signed-24 determinista y barre separación tonal, relación de
 amplitud y ruido blanco. Registra cada ensayo y su configuración en
-[`evidencia`](../../evidence/phase-12-step-05/README.md).
+[`evidencia`](../../../acoustic-camera/evidence/phase-12-step-05/README.md).
 
 En el barrido, ambos tonos de 1550 Hz y 1550 Hz + separación se recuperaron en
 0/3 ensayos a 60, 80 y 100 Hz, y en 3/3 a 120 Hz o más. Para el par 1550/2350 Hz,

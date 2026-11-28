@@ -17,7 +17,7 @@ Los valores de 15 dB de prominencia y −120 dBFS de nivel mínimo son parámetr
 
 ## Entrega y estado
 
-La clase `StreamingSingleToneDetector` y `ToneDetectorConfig` están en `pynq_acoustic_camera.single_tone`; se exportan de forma diferida desde el paquete para evitar importar NumPy al importar el paquete base. La versión de desarrollo `0.1.0rc3` se instaló en la PYNQ y se verificó en el bucle PCM continuo en [evidencia 8.9](../../evidence/phase-08-step-09/README.md). La aceptación acústica sigue pendiente: el contraste operativo no está fijado, falta la campaña independiente con voz/ambiente y la latencia física requiere sincronización.
+La clase `StreamingSingleToneDetector` y `ToneDetectorConfig` están en `pynq_acoustic_camera.single_tone`; se exportan de forma diferida desde el paquete para evitar importar NumPy al importar el paquete base. La versión de desarrollo `0.1.0rc3` se instaló en la PYNQ y se verificó en el bucle PCM continuo en [evidencia 8.9](../../../acoustic-camera/evidence/phase-08-step-09/README.md). La aceptación acústica sigue pendiente: el contraste operativo no está fijado, falta la campaña independiente con voz/ambiente y la latencia física requiere sincronización.
 
 ## Actualización 8.8 — evento del sistema, provisional
 

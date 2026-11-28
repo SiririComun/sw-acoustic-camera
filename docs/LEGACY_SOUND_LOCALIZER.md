@@ -1,6 +1,6 @@
 # Real-Time Acoustic Kinematics, Doppler Tracking & Sound Localizer on PYNQ-Z2
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
 [![Hardware Overlay](https://img.shields.io/badge/Hardware-hw--xadc--dma--overlays%20v1.5.3-orange.svg)](https://github.com/SiririComun/hw-xadc-dma-overlays)
 [![Package Version](https://img.shields.io/badge/Version-v1.3.1-blue.svg)](https://github.com/SiririComun/sw-pynq-sound-localizer/releases/tag/v1.3.1)
 [![Board Support](https://img.shields.io/badge/Board-PYNQ--Z2-green.svg)](https://tul.com.tw/ProductsPYNQ-Z2.html)
@@ -160,4 +160,4 @@ print(f"Incident Bearing    : θ = {res['theta_phase_deg']:+.1f}°")
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](../LICENSE) file for details.
